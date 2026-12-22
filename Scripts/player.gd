@@ -21,7 +21,7 @@ var pitch: float = 0.0
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var smooth_camera: Camera3D = %SmoothCamera3D
 @onready var smooth_camera_fov := smooth_camera.fov
-@onready var ray_cast_3d: RayCast3D = $CameraPivot/RayCast3D
+@onready var ray_cast_3d: ShapeCast3D = $CameraPivot/SmoothCamera3D/ShapeCast3D
 
 
 func _ready() -> void:

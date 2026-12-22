@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://3t3soxmo1es1" path="res://Scripts/crosshair.gd" id="1_v0iea"]
 [ext_resource type="Script" uid="uid://dr5su0u401h7c" path="res://Scripts/ray_cast_3d.gd" id="3_vgqql"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_a2foq"]
+radius = 0.2
+
 [sub_resource type="LabelSettings" id="LabelSettings_vgqql"]
 font_color = Color(0.9666667, 1, 0, 1)
 outline_size = 10
@@ -24,11 +27,12 @@ unique_name_in_owner = true
 current = true
 script = ExtResource("1_cvnsp")
 
-[node name="RayCast3D" type="RayCast3D" parent="CameraPivot" unique_id=1943552524]
-target_position = Vector3(0, 0, -12)
+[node name="ShapeCast3D" type="ShapeCast3D" parent="CameraPivot/SmoothCamera3D" unique_id=1316817488 node_paths=PackedStringArray("crosshair")]
+shape = SubResource("SphereShape3D_a2foq")
+target_position = Vector3(0, -1, -12)
 collide_with_areas = true
-collide_with_bodies = false
 script = ExtResource("3_vgqql")
+crosshair = NodePath("../../../CenterContainer/Crosshair")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=10053601]
 anchors_preset = 15
